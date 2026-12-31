@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="700" height="260" viewBox="0 0 700 260">
-<defs><linearGradient id="a"><stop stop-color="#c3344f"/><stop offset=".5" stop-color="#ffe3b5"/><stop offset="1" stop-color="#6fcbff"/></linearGradient></defs>
-<g fill="none" stroke="url(#a)" stroke-width="2"><circle cx="350" cy="130" r="121"/><circle cx="350" cy="130" r="113" stroke-dasharray="1 6" stroke-width="5"/><path d="M20 201H680M20 60H680M332 35L350 6L368 35L350 54Z M332 225L350 206L368 225L350 254Z"/></g>
-<path fill="#120a13" opacity=".86" d="M36 64H664L694 130L664 197H36L6 130Z"/>
-<text x="360" y="184" font-family="Georgia,serif" font-size="158" letter-spacing="21" text-anchor="middle" fill="url(#a)">NOAH</text></svg>
