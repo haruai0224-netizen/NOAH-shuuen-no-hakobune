@@ -1,0 +1,58 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOAH | 素材確認</title>
+<style>body{margin:1em auto;background:#100c14;color:#dfc299;font:16px serif;width:min(96%,1100px)}canvas,video{width:100%}select,button{background:#211625;color:#ffe4bd;padding:.7em;border:1px solid #ab8759;margin:.25em;font-size:15px}section{display:flex;flex-wrap:wrap;gap:7px}figure{margin:0;text-align:center}figure img{display:block;width:108px;height:110px;object-fit:contain}summary{padding:15px;cursor:pointer;border-bottom:1px solid #725342}h1{font-size:19px;letter-spacing:3px}</style>
+<h1>NOAH　／　対戦中の表情と仕草</h1>
+<canvas id="battle" width="1280" height="720"></canvas>
+<select id="who"></select><select id="level"></select><select id="look"></select><button disabled id="play">賽を振る</button><button id="rate">×1</button>
+<div id="tests"><select id="lv"><option>6</option><option>15</option><option>38</option><option>46</option></select> <span>対戦レベル　</span></div><button id="freeze">一時停止</button><input type="range" min="0" max="6200" value="0" id="scrub" style="width:46%"><output id="ms"></output><details open><summary>表情を拡大</summary><canvas id="zoom" width="560" height="300" style="max-width:560px"></canvas></details><details><summary>ノアの表情</summary><section id="portraits"></section></details>
+<details><summary>器官と恩寵</summary><section id="things"></section></details>
+<details><summary>章別映像（結末を含む）</summary><div id="list"></div><video id="player" controls playsinline></video></details>
+<script src="assets.js"></script><script src="dice.js"></script><script src="acting.js"></script><script src="stage.js"></script><script>
+const $=id=>document.getElementById(id),img={},pad=n=>String(n).padStart(2,'0')
+function opts(id,a){a.forEach(x=>$(id).add(new Option(x)))}
+opts('who',assets.names);opts('level',['卵',1,2,3,4,5,'休眠']);$('level').selectedIndex=1
+opts('look',['原画',...assets.expressions,'視線・反応モーション'])
+$('look').selectedIndex=13
+for(let [arr,dir,id] of [[assets.expressions,'noah','portraits'],[assets.icons,'icons','things']])arr.forEach((x,i)=>{$(id).insertAdjacentHTML('beforeend','<figure><img src="'+dir+'/'+pad(i)+'.png">'+x+'</figure>');if(dir==='noah')$(id).lastChild.onclick=()=>{$('look').selectedIndex=i+1;draw()}})
+for(let n=0;n<=50;n+=5){let b=document.createElement('button');b.textContent=n?'Lv.'+n:'序章';b.onclick=()=>{$('player').src='video/'+pad(n)+'.mp4';$('player').play()};$('list').append(b)}
+let speed=1,start=-10000,roll=[4,5,6],ready=false,raf
+for(let id of assets.ids)for(let s of ['egg','stage2','stage3','stage4','stage5','asleep'])assets.files[id+s]='dragons/dragons.'+id+'.'+s+'.png'
+let elapsed=-1,clock=0,last=performance.now(),paused=false,turn=0,prev='',repeat=false,lv=6
+function tick(){
+ const now=performance.now(),dt=now-last;last=now
+ if(paused||!ready)return
+ clock+=dt
+ if(elapsed>=0){
+ const fast=Math.min(dt,Math.max(0,1210-elapsed)/speed)
+ elapsed+=fast*speed+(dt-fast)
+ }
+}
+function draw(){
+ if(!ready)return
+ cancelAnimationFrame(raf);tick()
+ const i=$('who').selectedIndex,j=$('look').selectedIndex
+ const s={face:j===0?'base':j===13?'auto':pad(j-1),dragon:assets.ids[i]+['egg','','stage2','stage3','stage4','stage5','asleep'][$('level').selectedIndex],name:assets.names[i],speed,t:elapsed,roll,clock,prev,repeat,lv,turn}
+ stage($('battle').getContext('2d'),img,s)
+ const z=$('zoom').getContext('2d')
+ z.drawImage($('battle'),490,165,336,180,0,0,560,300)
+ $('scrub').value=Math.max(0,elapsed);$('ms').textContent=(Math.max(0,elapsed)/1000).toFixed(2)+' 秒'
+ $('freeze').textContent=paused?'再生':'一時停止'
+ $('play').disabled=elapsed>=0&&elapsed<1450
+ if(!paused)raf=requestAnimationFrame(draw)
+}
+function play(d,manual=false){
+ if(!ready)return
+ tick();prev=reaction(roll)[1];repeat=!manual&&turn>0&&!repeat
+ roll=d;turn++;lv=Number($('lv').value);elapsed=0;paused=false;$('look').selectedIndex=13;draw()
+}
+for(const [label,d] of Object.entries({'ピンゾロ':[1,1,1],'ゾロ目':[5,5,5],'シゴロ':[4,5,6],'ヒフミ':[1,2,3],'目なし':[2,3,5],'通常の目':[3,3,6]})){
+ const b=document.createElement('button');b.textContent=label;b.onclick=()=>play(d,true);$('tests').append(b)
+}
+$('scrub').oninput=()=>{paused=true;elapsed=+$('scrub').value;draw()}
+$('freeze').onclick=()=>{tick();paused=!paused;draw()}
+$('lv').onchange=()=>play(roll,true)
+$('play').onclick=()=>play(roll.map(()=>1+Math.floor(Math.random()*6)))
+$('rate').onclick=()=>{tick();speed=3-speed;$('rate').textContent='×'+speed;draw()}
+$('battle').onclick=e=>{let r=e.target.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*1280,y=(e.clientY-r.top)/r.height*720;if(x>1135&&y<80)$('rate').click();if(y>640&&x>210&&x<635)$('play').click()}
+document.onchange=draw
+Promise.all(Object.entries(assets.files).map(async([k,v])=>{img[k]=new Image;img[k].src=v;await img[k].decode()})).then(()=>{ready=true;draw()}).catch(e=>{$('ms').textContent='画像を読み込めませんでした。ZIPを展開してください。';console.error(e)})
+</script></html>

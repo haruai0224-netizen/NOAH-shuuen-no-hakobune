@@ -1,0 +1,422 @@
+[
+  {
+    "id": "dragons.hisui.egg",
+    "stage": 0,
+    "path": "ヒスイ/00_卵.png",
+    "width": 348,
+    "height": 467,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.hisui.stage1",
+    "stage": 1,
+    "path": "ヒスイ/01_第1形態.png",
+    "width": 792,
+    "height": 859,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.hisui.stage2",
+    "stage": 2,
+    "path": "ヒスイ/02_第2形態.png",
+    "width": 408,
+    "height": 387,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.hisui.stage3",
+    "stage": 3,
+    "path": "ヒスイ/03_第3形態.png",
+    "width": 410,
+    "height": 419,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.hisui.stage4",
+    "stage": 4,
+    "path": "ヒスイ/04_第4形態.png",
+    "width": 580,
+    "height": 559,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.hisui.stage5",
+    "stage": 5,
+    "path": "ヒスイ/05_最終形態.png",
+    "width": 500,
+    "height": 433,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.hisui.asleep",
+    "stage": null,
+    "path": "ヒスイ/休眠_幼体.png",
+    "width": 484,
+    "height": 372,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.stella.egg",
+    "stage": 0,
+    "path": "ステラ/00_卵.png",
+    "width": 351,
+    "height": 481,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.stella.stage1",
+    "stage": 1,
+    "path": "ステラ/01_第1形態.png",
+    "width": 825,
+    "height": 828,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.stella.stage2",
+    "stage": 2,
+    "path": "ステラ/02_第2形態.png",
+    "width": 422,
+    "height": 387,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.stella.stage3",
+    "stage": 3,
+    "path": "ステラ/03_第3形態.png",
+    "width": 411,
+    "height": 402,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.stella.stage4",
+    "stage": 4,
+    "path": "ステラ/04_第4形態.png",
+    "width": 581,
+    "height": 514,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.stella.stage5",
+    "stage": 5,
+    "path": "ステラ/05_最終形態.png",
+    "width": 491,
+    "height": 423,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.stella.asleep",
+    "stage": null,
+    "path": "ステラ/休眠_幼体.png",
+    "width": 464,
+    "height": 367,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.souga.egg",
+    "stage": 0,
+    "path": "ソウガ/00_卵.png",
+    "width": 338,
+    "height": 459,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.souga.stage1",
+    "stage": 1,
+    "path": "ソウガ/01_第1形態.png",
+    "width": 989,
+    "height": 1008,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.souga.stage2",
+    "stage": 2,
+    "path": "ソウガ/02_第2形態.png",
+    "width": 418,
+    "height": 415,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.souga.stage3",
+    "stage": 3,
+    "path": "ソウガ/03_第3形態.png",
+    "width": 430,
+    "height": 391,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.souga.stage4",
+    "stage": 4,
+    "path": "ソウガ/04_第4形態.png",
+    "width": 586,
+    "height": 537,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.souga.stage5",
+    "stage": 5,
+    "path": "ソウガ/05_最終形態.png",
+    "width": 500,
+    "height": 427,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.souga.asleep",
+    "stage": null,
+    "path": "ソウガ/休眠_幼体.png",
+    "width": 483,
+    "height": 419,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.kodama.egg",
+    "stage": 0,
+    "path": "コダマ/00_卵.png",
+    "width": 360,
+    "height": 467,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.kodama.stage1",
+    "stage": 1,
+    "path": "コダマ/01_第1形態.png",
+    "width": 958,
+    "height": 863,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.kodama.stage2",
+    "stage": 2,
+    "path": "コダマ/02_第2形態.png",
+    "width": 426,
+    "height": 420,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.kodama.stage3",
+    "stage": 3,
+    "path": "コダマ/03_第3形態.png",
+    "width": 437,
+    "height": 422,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.kodama.stage4",
+    "stage": 4,
+    "path": "コダマ/04_第4形態.png",
+    "width": 575,
+    "height": 589,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.kodama.stage5",
+    "stage": 5,
+    "path": "コダマ/05_最終形態.png",
+    "width": 508,
+    "height": 466,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.kodama.asleep",
+    "stage": null,
+    "path": "コダマ/休眠_幼体.png",
+    "width": 464,
+    "height": 393,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.hakua.egg",
+    "stage": 0,
+    "path": "ハクア/00_卵.png",
+    "width": 392,
+    "height": 493,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.hakua.stage1",
+    "stage": 1,
+    "path": "ハクア/01_第1形態.png",
+    "width": 912,
+    "height": 835,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.hakua.stage2",
+    "stage": 2,
+    "path": "ハクア/02_第2形態.png",
+    "width": 426,
+    "height": 421,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.hakua.stage3",
+    "stage": 3,
+    "path": "ハクア/03_第3形態.png",
+    "width": 426,
+    "height": 409,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.hakua.stage4",
+    "stage": 4,
+    "path": "ハクア/04_第4形態.png",
+    "width": 550,
+    "height": 560,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.hakua.stage5",
+    "stage": 5,
+    "path": "ハクア/05_最終形態.png",
+    "width": 510,
+    "height": 478,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "dragons.hakua.asleep",
+    "stage": null,
+    "path": "ハクア/休眠_幼体.png",
+    "width": 491,
+    "height": 391,
+    "alpha": true,
+    "anchor": [
+      0.5,
+      1
+    ]
+  }
+]

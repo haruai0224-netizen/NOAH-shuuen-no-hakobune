@@ -1,0 +1,25 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOAH | 素材確認</title>
+<style>body{margin:1em auto;background:#100c14;color:#dfc299;font:16px serif;width:min(96%,1100px)}canvas,video{width:100%}select,button{background:#211625;color:#ffe4bd;padding:.7em;border:1px solid #ab8759;margin:.25em;font-size:15px}section{display:flex;flex-wrap:wrap;gap:7px}figure{margin:0;text-align:center}figure img{display:block;width:108px;height:110px;object-fit:contain}summary{padding:15px;cursor:pointer;border-bottom:1px solid #725342}h1{font-size:19px;letter-spacing:3px}</style>
+<h1>NOAH　／　素材プレビュー</h1>
+<canvas id="battle" width="1280" height="720"></canvas>
+<select id="who"></select><select id="level"></select><select id="look"></select><button id="play">賽を振る</button><button id="rate">×1</button>
+<details open><summary>ノアの表情</summary><section id="portraits"></section></details>
+<details><summary>器官と恩寵</summary><section id="things"></section></details>
+<details><summary>章別映像（結末を含む）</summary><div id="list"></div><video id="player" controls playsinline></video></details>
+<script src="assets.js"></script><script src="stage.js"></script><script>
+const $=id=>document.getElementById(id),img={},pad=n=>String(n).padStart(2,'0')
+function opts(id,a){a.forEach(x=>$(id).add(new Option(x)))}
+opts('who',assets.names);opts('level',['卵',1,2,3,4,5,'休眠']);$('level').selectedIndex=1
+opts('look',['原画',...assets.expressions,'会話モーション'])
+for(let [arr,dir,id] of [[assets.expressions,'noah','portraits'],[assets.icons,'icons','things']])arr.forEach((x,i)=>{$(id).insertAdjacentHTML('beforeend','<figure><img src="'+dir+'/'+pad(i)+'.png">'+x+'</figure>');if(dir==='noah')$(id).lastChild.onclick=()=>{$('look').selectedIndex=i+1;draw()}})
+for(let n=0;n<=50;n+=5){let b=document.createElement('button');b.textContent=n?'Lv.'+n:'序章';b.onclick=()=>{$('player').src='video/'+pad(n)+'.mp4';$('player').play()};$('list').append(b)}
+let speed=1,start=-10000,roll=[4,5,6],ready=false,raf
+for(let id of assets.ids)for(let s of ['egg','stage2','stage3','stage4','stage5','asleep'])assets.files[id+s]='dragons/dragons.'+id+'.'+s+'.png'
+function draw(){if(!ready)return;cancelAnimationFrame(raf)
+let i=$('who').selectedIndex,j=$('look').selectedIndex,time=performance.now(),t=(time-start)*speed
+let face=j===0?'base':j===13?'talk'+(time%3400<130?1:[0,2,3,2,0,0,3,0][Math.floor(time/145)%8]):pad(j-1)
+stage($('battle').getContext('2d'),img,{face,dragon:assets.ids[i]+['egg','','stage2','stage3','stage4','stage5','asleep'][$('level').selectedIndex],name:assets.names[i],speed,t,roll})
+if(j===13||t<800)raf=requestAnimationFrame(draw)}
+Promise.all(Object.entries(assets.files).map(async([k,v])=>{img[k]=new Image;img[k].src=v;await img[k].decode()})).then(()=>{ready=true;draw()})
+document.onchange=draw;$('play').onclick=()=>{start=performance.now();roll=roll.map(()=>1+Math.floor(Math.random()*6));draw()};$('rate').onclick=()=>{speed=3-speed;$('rate').textContent='×'+speed;draw()}
+</script></html>
